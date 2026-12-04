@@ -6,13 +6,14 @@ public class Main {
     static Scanner input = new Scanner(System.in);
 
     public static void displayMenu() {
-        System.out.println("===== Student Grade Manager =====\n");
-        System.out.println("1 - Display all\n");
-        System.out.println("2 - Search by ID\n");
-        System.out.println("3 - Update grades\n");
-        System.out.println("4 - Highest average\n");
-        System.out.println("5 - Display passed students\n");
-        System.out.println("6 - Pass/fail totals\n");
+        System.out.println("===== Student Grade Manager =====");
+        System.out.println("1 - Display all");
+        System.out.println("2 - Search by ID");
+        System.out.println("3 - Update grades");
+        System.out.println("4 - Highest average");
+        System.out.println("5 - Display passed students");
+        System.out.println("6 - Pass/fail totals");
+        System.out.println("7 - Display students sorted by average");
         System.out.println("0 - Exit");
     }
 
@@ -103,6 +104,22 @@ public class Main {
         System.out.println("Passed Students: " + passed);
         System.out.println("Failed Students: " + failed);
     }
+    public static void sortStudents(Student[] students) {
+    for (int i = 0; i < students.length - 1; i++) {
+        for (int j = 0; j < students.length - 1 - i; j++) {
+            if (students[j].getAverage() < students[j + 1].getAverage()) {
+                Student temp = students[j];
+                students[j] = students[j + 1];
+                students[j + 1] = temp;
+            }
+        }
+    }
+    System.out.println("Students Sorted From Highest To Lowest Average:");
+
+    for (int i = 0; i < students.length; i++) {
+        students[i].displayInfo();
+    }
+}
     public static void main(String[] args) {
         System.out.println("Enter The Number Of Students:");
         int n = input.nextInt();
@@ -171,6 +188,9 @@ public class Main {
                 case 6:
                     displayPassFailTotals(students);
                     break;
+                case 7:
+                    sortStudents(students);
+                    break;    
                 case 0:
                     System.out.println("Goodbye!");
                     break;
